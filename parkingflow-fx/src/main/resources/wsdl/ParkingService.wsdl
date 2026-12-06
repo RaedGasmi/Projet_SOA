@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Contract of the ParkingFlow SOAP service (document/literal wrapped, SOAP 1.1).
+  It is the same contract that the server publishes at
+  http://localhost:8081/parkingflow/ParkingService?wsdl
+  This copy is what wsimport reads at build time to generate the client proxy.
+-->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://parkingflow.tn/soap"
+             targetNamespace="http://parkingflow.tn/soap"
+             name="ParkingService">
+
+  <types>
+    <xsd:schema targetNamespace="http://parkingflow.tn/soap">
+
+      <xsd:complexType name="TicketInfo">
+        <xsd:sequence>
+          <xsd:element name="ticketId"     type="xsd:long"/>
+          <xsd:element name="licensePlate" type="xsd:string"/>
+          <xsd:element name="spotCode"     type="xsd:string"/>
+          <xsd:element name="entryTime"    type="xsd:string"/>
+          <xsd:element name="status"       type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="BillingSummary">
+        <xsd:sequence>
+          <xsd:element name="ticketId"       type="xsd:long"/>
+          <xsd:element name="licensePlate"   type="xsd:string"/>
+          <xsd:element name="spotCode"       type="xsd:string"/>
+          <xsd:element name="entryTime"      type="xsd:string"/>
+          <xsd:element name="exitTime"       type="xsd:string"/>
+          <xsd:element name="billedHours"    type="xsd:int"/>
+          <xsd:element name="hourlyRate"     type="xsd:decimal"/>
+          <xsd:element name="grossAmount"    type="xsd:decimal"/>
+          <xsd:element name="discountRate"   type="xsd:decimal"/>
+          <xsd:element name="discountAmount" type="xsd:decimal"/>
+          <xsd:element name="totalAmount"    type="xsd:decimal"/>
+          <xsd:element name="currency"       type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="ParkingFaultInfo">
+        <xsd:sequence>
+          <xsd:element name="code"   type="xsd:string"/>
+          <xsd:element name="detail" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:element name="ParkingRuleFault" type="tns:ParkingFaultInfo"/>
+
+      <xsd:element name="registerEntry">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="licensePlate" type="xsd:string"/>
+          <xsd:element name="spotCode"     type="xsd:string"/>
+          <xsd:element name="entryIsoDate" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="registerEntryResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="ticket" type="tns:TicketInfo"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="calculateExitFee">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="ticketId"    type="xsd:long"/>
+          <xsd:element name="exitIsoDate" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="calculateExitFeeResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="billingSummary" type="tns:BillingSummary"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="registerEntry">
+    <part name="parameters" element="tns:registerEntry"/>
+  </message>
+  <message name="registerEntryResponse">
+    <part name="parameters" element="tns:registerEntryResponse"/>
+  </message>
+  <message name="calculateExitFee">
+    <part name="parameters" element="tns:calculateExitFee"/>
+  </message>
+  <message name="calculateExitFeeResponse">
+    <part name="parameters" element="tns:calculateExitFeeResponse"/>
+  </message>
+  <message name="ParkingRuleFault">
+    <part name="fault" element="tns:ParkingRuleFault"/>
+  </message>
+
+  <portType name="ParkingServicePortType">
+    <operation name="registerEntry">
+      <input  message="tns:registerEntry"/>
+      <output message="tns:registerEntryResponse"/>
+      <fault  name="ParkingRuleFault" message="tns:ParkingRuleFault"/>
+    </operation>
+    <operation name="calculateExitFee">
+      <input  message="tns:calculateExitFee"/>
+      <output message="tns:calculateExitFeeResponse"/>
+      <fault  name="ParkingRuleFault" message="tns:ParkingRuleFault"/>
+    </operation>
+  </portType>
+
+  <binding name="ParkingServicePortBinding" type="tns:ParkingServicePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="registerEntry">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ParkingRuleFault"><soap:fault name="ParkingRuleFault" use="literal"/></fault>
+    </operation>
+    <operation name="calculateExitFee">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ParkingRuleFault"><soap:fault name="ParkingRuleFault" use="literal"/></fault>
+    </operation>
+  </binding>
+
+  <service name="ParkingService">
+    <port name="ParkingServicePort" binding="tns:ParkingServicePortBinding">
+      <soap:address location="http://localhost:8081/parkingflow/ParkingService"/>
+    </port>
+  </service>
+</definitions>

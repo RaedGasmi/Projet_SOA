@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.parkingflow.parkingflow</groupId>
+  <artifactId>parkingflow-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>ParkingFlow</name>
+
+  <modules>
+    <module>parkingflow-core</module>
+    <module>parkingflow-xml</module>
+    <module>parkingflow-soap</module>
+    <module>parkingflow-rest</module>
+    <module>parkingflow-fx</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jersey.version>3.1.5</jersey.version>
+    <jackson.version>2.16.1</jackson.version>
+    <hibernate.version>6.4.4.Final</hibernate.version>
+    <hibernate-validator.version>8.0.1.Final</hibernate-validator.version>
+    <jaxws-rt.version>4.0.2</jaxws-rt.version>
+    <jaxb-runtime.version>4.0.5</jaxb-runtime.version>
+    <mysql.version>8.3.0</mysql.version>
+    <javafx.version>17.0.10</javafx.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.glassfish.jersey</groupId><artifactId>jersey-bom</artifactId>
+        <version>${jersey.version}</version><type>pom</type><scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId><artifactId>jackson-bom</artifactId>
+        <version>${jackson.version}</version><type>pom</type><scope>import</scope>
+      </dependency>
+
+      <dependency><groupId>com.parkingflow.parkingflow</groupId><artifactId>parkingflow-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.parkingflow.parkingflow</groupId><artifactId>parkingflow-xml</artifactId><version>${project.version}</version></dependency>
+
+      <dependency><groupId>jakarta.persistence</groupId><artifactId>jakarta.persistence-api</artifactId><version>3.1.0</version></dependency>
+      <dependency><groupId>org.hibernate.orm</groupId><artifactId>hibernate-core</artifactId><version>${hibernate.version}</version></dependency>
+      <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId><version>${mysql.version}</version></dependency>
+
+      <dependency><groupId>org.hibernate.validator</groupId><artifactId>hibernate-validator</artifactId><version>${hibernate-validator.version}</version></dependency>
+      <dependency><groupId>org.glassfish.expressly</groupId><artifactId>expressly</artifactId><version>5.0.0</version></dependency>
+
+      <dependency><groupId>jakarta.xml.ws</groupId><artifactId>jakarta.xml.ws-api</artifactId><version>4.0.1</version></dependency>
+      <dependency><groupId>jakarta.jws</groupId><artifactId>jakarta.jws-api</artifactId><version>3.0.0</version></dependency>
+      <dependency><groupId>com.sun.xml.ws</groupId><artifactId>jaxws-rt</artifactId><version>${jaxws-rt.version}</version></dependency>
+      <dependency><groupId>jakarta.xml.bind</groupId><artifactId>jakarta.xml.bind-api</artifactId><version>4.0.2</version></dependency>
+      <dependency><groupId>org.glassfish.jaxb</groupId><artifactId>jaxb-runtime</artifactId><version>${jaxb-runtime.version}</version></dependency>
+
+      <dependency><groupId>jakarta.servlet</groupId><artifactId>jakarta.servlet-api</artifactId><version>6.0.0</version><scope>provided</scope></dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <plugins>
+      <!-- Pin a modern compiler plugin so maven.compiler.release=17 is honored on JDK 17+. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.12.1</version>
+        <configuration><release>${maven.compiler.release}</release></configuration>
+      </plugin>
+      <!-- Keep WAR packaging compatible with Jakarta/Tomcat 10 applications without web.xml. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+        <configuration><failOnMissingWebXml>false</failOnMissingWebXml></configuration>
+      </plugin>
+    </plugins>
+    <pluginManagement>
+      <plugins>
+        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.12.1</version></plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.4.0</version>
+          <configuration><failOnMissingWebXml>false</failOnMissingWebXml></configuration>
+        </plugin>
+        <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.1.1</version></plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

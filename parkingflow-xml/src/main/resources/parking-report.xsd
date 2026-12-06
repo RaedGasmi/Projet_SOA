@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pf="http://parkingflow.tn/report"
+           targetNamespace="http://parkingflow.tn/report"
+           elementFormDefault="qualified">
+
+  <!-- ===== Simple types with restrictions ===== -->
+  <xs:simpleType name="SpotCodeType">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Z]-[0-9]{2}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LicensePlateType">
+    <xs:restriction base="xs:string"><xs:pattern value="[0-9]{1,3}-TUN-[0-9]{1,4}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SpotCategory">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="STANDARD"/><xs:enumeration value="ELECTRIC"/>
+      <xs:enumeration value="PMR"/><xs:enumeration value="VIP"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SpotState">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AVAILABLE"/><xs:enumeration value="OCCUPIED"/>
+      <xs:enumeration value="MAINTENANCE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VehicleCategory">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CAR"/><xs:enumeration value="ELECTRIC_CAR"/>
+      <xs:enumeration value="MOTORCYCLE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TicketState">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OPEN"/><xs:enumeration value="CLOSED"/>
+      <xs:enumeration value="CANCELLED"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HourlyRateType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0.50"/><xs:maxInclusive value="50.00"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MoneyType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/><xs:maxInclusive value="99999.99"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== Complex types ===== -->
+  <xs:complexType name="SpotInfo">
+    <xs:sequence>
+      <xs:element name="code"       type="pf:SpotCodeType"/>
+      <xs:element name="type"       type="pf:SpotCategory"/>
+      <xs:element name="hourlyRate" type="pf:HourlyRateType"/>
+      <xs:element name="status"     type="pf:SpotState"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="VehicleInfo">
+    <xs:sequence>
+      <xs:element name="licensePlate"    type="pf:LicensePlateType"/>
+      <xs:element name="vehicleType"     type="pf:VehicleCategory"/>
+      <xs:element name="hasSubscription" type="xs:boolean"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TicketInfo">
+    <xs:sequence>
+      <xs:element name="spotCode"     type="pf:SpotCodeType"/>
+      <xs:element name="licensePlate" type="pf:LicensePlateType"/>
+      <xs:element name="entryTime"    type="xs:dateTime"/>
+      <xs:element name="exitTime"     type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="amountPaid"   type="pf:MoneyType"/>
+    </xs:sequence>
+    <xs:attribute name="id"     type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="status" type="pf:TicketState"     use="required"/>
+  </xs:complexType>
+
+  <!-- ===== Root element ===== -->
+  <xs:element name="parkingReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="spots">
+          <xs:complexType><xs:sequence>
+            <xs:element name="spot" type="pf:SpotInfo" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="vehicles">
+          <xs:complexType><xs:sequence>
+            <xs:element name="vehicle" type="pf:VehicleInfo" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="tickets">
+          <xs:complexType><xs:sequence>
+            <xs:element name="ticket" type="pf:TicketInfo" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="parkingName" type="xs:string"   use="required"/>
+      <xs:attribute name="generatedAt" type="xs:dateTime" use="required"/>
+    </xs:complexType>
+
+    <!-- ===== Referential integrity ===== -->
+    <xs:unique name="spotIdUnique">
+      <xs:selector xpath="pf:spots/pf:spot"/><xs:field xpath="@id"/>
+    </xs:unique>
+    <xs:unique name="ticketIdUnique">
+      <xs:selector xpath="pf:tickets/pf:ticket"/><xs:field xpath="@id"/>
+    </xs:unique>
+    <xs:key name="spotCodeKey">
+      <xs:selector xpath="pf:spots/pf:spot"/><xs:field xpath="pf:code"/>
+    </xs:key>
+    <xs:key name="plateKey">
+      <xs:selector xpath="pf:vehicles/pf:vehicle"/><xs:field xpath="pf:licensePlate"/>
+    </xs:key>
+    <xs:keyref name="ticketSpotRef" refer="pf:spotCodeKey">
+      <xs:selector xpath="pf:tickets/pf:ticket"/><xs:field xpath="pf:spotCode"/>
+    </xs:keyref>
+    <xs:keyref name="ticketPlateRef" refer="pf:plateKey">
+      <xs:selector xpath="pf:tickets/pf:ticket"/><xs:field xpath="pf:licensePlate"/>
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pf:parkingReport xmlns:pf="http://parkingflow.tn/report"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://parkingflow.tn/report parking-report.xsd"
+                  parkingName="ParkingFlow Sfax Centre"
+                  generatedAt="2026-12-04T12:00:00">
+
+  <pf:spots>
+    <pf:spot id="1"><pf:code>A-01</pf:code><pf:type>STANDARD</pf:type><pf:hourlyRate>2.00</pf:hourlyRate><pf:status>OCCUPIED</pf:status></pf:spot>
+    <pf:spot id="2"><pf:code>A-02</pf:code><pf:type>STANDARD</pf:type><pf:hourlyRate>2.00</pf:hourlyRate><pf:status>AVAILABLE</pf:status></pf:spot>
+    <pf:spot id="3"><pf:code>A-03</pf:code><pf:type>STANDARD</pf:type><pf:hourlyRate>2.00</pf:hourlyRate><pf:status>MAINTENANCE</pf:status></pf:spot>
+    <pf:spot id="4"><pf:code>B-01</pf:code><pf:type>ELECTRIC</pf:type><pf:hourlyRate>3.50</pf:hourlyRate><pf:status>OCCUPIED</pf:status></pf:spot>
+    <pf:spot id="5"><pf:code>B-02</pf:code><pf:type>ELECTRIC</pf:type><pf:hourlyRate>3.50</pf:hourlyRate><pf:status>AVAILABLE</pf:status></pf:spot>
+    <pf:spot id="6"><pf:code>B-03</pf:code><pf:type>ELECTRIC</pf:type><pf:hourlyRate>3.50</pf:hourlyRate><pf:status>AVAILABLE</pf:status></pf:spot>
+    <pf:spot id="7"><pf:code>C-01</pf:code><pf:type>PMR</pf:type><pf:hourlyRate>1.50</pf:hourlyRate><pf:status>AVAILABLE</pf:status></pf:spot>
+    <pf:spot id="8"><pf:code>C-02</pf:code><pf:type>PMR</pf:type><pf:hourlyRate>1.50</pf:hourlyRate><pf:status>AVAILABLE</pf:status></pf:spot>
+    <pf:spot id="9"><pf:code>V-01</pf:code><pf:type>VIP</pf:type><pf:hourlyRate>6.00</pf:hourlyRate><pf:status>OCCUPIED</pf:status></pf:spot>
+    <pf:spot id="10"><pf:code>V-02</pf:code><pf:type>VIP</pf:type><pf:hourlyRate>6.00</pf:hourlyRate><pf:status>AVAILABLE</pf:status></pf:spot>
+  </pf:spots>
+
+  <pf:vehicles>
+    <pf:vehicle id="1"><pf:licensePlate>123-TUN-4567</pf:licensePlate><pf:vehicleType>CAR</pf:vehicleType><pf:hasSubscription>false</pf:hasSubscription></pf:vehicle>
+    <pf:vehicle id="2"><pf:licensePlate>245-TUN-8812</pf:licensePlate><pf:vehicleType>ELECTRIC_CAR</pf:vehicleType><pf:hasSubscription>true</pf:hasSubscription></pf:vehicle>
+    <pf:vehicle id="3"><pf:licensePlate>87-TUN-1203</pf:licensePlate><pf:vehicleType>MOTORCYCLE</pf:vehicleType><pf:hasSubscription>false</pf:hasSubscription></pf:vehicle>
+    <pf:vehicle id="4"><pf:licensePlate>310-TUN-9054</pf:licensePlate><pf:vehicleType>CAR</pf:vehicleType><pf:hasSubscription>true</pf:hasSubscription></pf:vehicle>
+    <pf:vehicle id="5"><pf:licensePlate>152-TUN-3321</pf:licensePlate><pf:vehicleType>ELECTRIC_CAR</pf:vehicleType><pf:hasSubscription>false</pf:hasSubscription></pf:vehicle>
+    <pf:vehicle id="6"><pf:licensePlate>401-TUN-7789</pf:licensePlate><pf:vehicleType>CAR</pf:vehicleType><pf:hasSubscription>false</pf:hasSubscription></pf:vehicle>
+  </pf:vehicles>
+
+  <pf:tickets>
+    <pf:ticket id="1" status="OPEN">
+      <pf:spotCode>A-01</pf:spotCode><pf:licensePlate>123-TUN-4567</pf:licensePlate>
+      <pf:entryTime>2026-12-04T08:00:00</pf:entryTime>
+      <pf:amountPaid>0.00</pf:amountPaid>
+    </pf:ticket>
+    <pf:ticket id="2" status="OPEN">
+      <pf:spotCode>B-01</pf:spotCode><pf:licensePlate>245-TUN-8812</pf:licensePlate>
+      <pf:entryTime>2026-12-04T09:15:00</pf:entryTime>
+      <pf:amountPaid>0.00</pf:amountPaid>
+    </pf:ticket>
+    <pf:ticket id="3" status="OPEN">
+      <pf:spotCode>V-01</pf:spotCode><pf:licensePlate>310-TUN-9054</pf:licensePlate>
+      <pf:entryTime>2026-12-04T07:30:00</pf:entryTime>
+      <pf:amountPaid>0.00</pf:amountPaid>
+    </pf:ticket>
+    <pf:ticket id="4" status="CLOSED">
+      <pf:spotCode>A-02</pf:spotCode><pf:licensePlate>87-TUN-1203</pf:licensePlate>
+      <pf:entryTime>2026-12-03T10:00:00</pf:entryTime><pf:exitTime>2026-12-03T12:30:00</pf:exitTime>
+      <pf:amountPaid>6.00</pf:amountPaid>
+    </pf:ticket>
+    <pf:ticket id="5" status="CLOSED">
+      <pf:spotCode>B-02</pf:spotCode><pf:licensePlate>152-TUN-3321</pf:licensePlate>
+      <pf:entryTime>2026-12-03T14:00:00</pf:entryTime><pf:exitTime>2026-12-03T15:10:00</pf:exitTime>
+      <pf:amountPaid>7.00</pf:amountPaid>
+    </pf:ticket>
+    <pf:ticket id="6" status="CANCELLED">
+      <pf:spotCode>C-01</pf:spotCode><pf:licensePlate>401-TUN-7789</pf:licensePlate>
+      <pf:entryTime>2026-12-02T11:00:00</pf:entryTime>
+      <pf:amountPaid>0.00</pf:amountPaid>
+    </pf:ticket>
+    <pf:ticket id="7" status="CLOSED">
+      <pf:spotCode>V-02</pf:spotCode><pf:licensePlate>310-TUN-9054</pf:licensePlate>
+      <pf:entryTime>2026-12-02T08:00:00</pf:entryTime><pf:exitTime>2026-12-02T11:20:00</pf:exitTime>
+      <pf:amountPaid>19.20</pf:amountPaid>
+    </pf:ticket>
+  </pf:tickets>
+</pf:parkingReport>

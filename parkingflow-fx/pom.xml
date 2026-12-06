@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.parkingflow.parkingflow</groupId><artifactId>parkingflow-parent</artifactId><version>1.0.0</version></parent>
+  <artifactId>parkingflow-fx</artifactId>
+  <packaging>jar</packaging>
+  <name>ParkingFlow :: JavaFX client (REST + SOAP proxy + XML)</name>
+
+  <dependencies>
+    <dependency><groupId>com.parkingflow.parkingflow</groupId><artifactId>parkingflow-xml</artifactId></dependency>
+
+    <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>${javafx.version}</version></dependency>
+
+    <!-- REST client side: JSON -->
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
+
+    <!-- SOAP client side: JAX-WS runtime for the wsimport-generated proxy -->
+    <dependency><groupId>jakarta.xml.ws</groupId><artifactId>jakarta.xml.ws-api</artifactId></dependency>
+    <dependency><groupId>com.sun.xml.ws</groupId><artifactId>jaxws-rt</artifactId></dependency>
+    <dependency><groupId>jakarta.xml.bind</groupId><artifactId>jakarta.xml.bind-api</artifactId></dependency>
+    <dependency><groupId>org.glassfish.jaxb</groupId><artifactId>jaxb-runtime</artifactId></dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Generates the SOAP client proxy (Service + SEI + JAXB classes) from the WSDL at build time -->
+      <plugin>
+        <groupId>com.sun.xml.ws</groupId>
+        <artifactId>jaxws-maven-plugin</artifactId>
+        <version>4.0.2</version>
+        <executions>
+          <execution>
+            <id>wsimport-parking</id>
+            <phase>generate-sources</phase>
+            <goals><goal>wsimport</goal></goals>
+            <configuration>
+              <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+              <wsdlFiles><wsdlFile>ParkingService.wsdl</wsdlFile></wsdlFiles>
+              <!-- Must match imports in SoapClient.java and GateTab.java. -->
+              <packageName>com.parkingflow.parkingflow.client.soap</packageName>
+              <wsdlLocation>http://localhost:8081/parkingflow/ParkingService?wsdl</wsdlLocation>
+              <keep>true</keep>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <version>0.0.8</version>
+        <configuration><mainClass>com.parkingflow.parkingflow.fx.ParkingFlowApp</mainClass></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
